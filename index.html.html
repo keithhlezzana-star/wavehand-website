@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Photocard ELOVERA</title>
+
+<style>
+body{
+background-image: url("download.jpg");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+
+font-family: 'Cherry Bomb One', cursive;
+text-align:center;
+color:white;
+}
+
+.card{
+width:220px;
+margin-top:40px;
+cursor:pointer;
+transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover{
+transform: scale(1.05);
+box-shadow: 0 0 20px #972f4f;
+}
+h1{
+letter-spacing:4px;
+text-shadow: 0 0 10px white;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+border-radius:10px;
+background:#641616;
+color:white;
+font-size:16px;
+}
+
+.copyright{
+margin-top:50px;
+font-size:12px;
+opacity:0.7;
+letter-spacing:1px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>𓂃˖ ELOVERA PHOTOCARD ˖𓂃</h1>
+<p> ⓘ Pretty Rebels Photocard ..੭</p>
+<hr style="width:200px;border:1px solid white;">
+
+<p id="pullText">Pull Remaining: 3</p>
+
+<img id="card" class="card" src="Pretty Rebels pc.png.png">
+
+<p id="cardName"></p>
+
+
+<br>
+
+<button onclick="pullCard()">Pull Photocard</button>
+<button onclick="downloadCard()">Download Photocard</button>
+
+<script>
+
+var pulls = localStorage.getItem("pulls");
+
+if(pulls === null){
+pulls = 3;
+}else{
+pulls = parseInt(pulls);
+}
+
+document.getElementById("pullText").innerText =
+"Pull Remaining: " + pulls;
+
+var cards = [
+{img:"airlana1.png.png", name:"Airlana"},
+{img:"airlana2.png.png", name:"Airlana"},
+{img:"airlana3.png.png", name:"Airlana"},
+
+{img:"hyesya1.png.png", name:"Hyesya"},
+{img:"hyesya2.png.png", name:"Hyesya"},
+{img:"hyesya3.png.png", name:"Hyesya"},
+
+{img:"seina1.png.png", name:"Seina"},
+{img:"seina2.png.png", name:"Seina"},
+{img:"seina3.png.png", name:"Seina"},
+
+{img:"wilyn1.png.png", name:"Wilyn"},
+{img:"wilyn2.png.png", name:"Wilyn"},
+{img:"wilyn3.png.png", name:"Wilyn"},
+
+{img:"rance1.png.png", name:"Rance"},
+{img:"rance2.png.png", name:"Rance"},
+{img:"rance3.png.png", name:"Rance"}
+];
+
+function pullCard(){
+
+if(pulls <= 0){
+alert("No pulls left!");
+return;
+}
+
+var random = Math.floor(Math.random()*cards.length);
+
+pulls--;
+localStorage.setItem("pulls", pulls);
+
+document.getElementById("card").src = cards[random].img;
+document.getElementById("cardName").innerText = cards[random].name;
+
+document.getElementById("pullText").innerText =
+"Pull Remaining: " + pulls;
+
+}
+
+function downloadCard(){
+
+var img = document.getElementById("card").src;
+
+var link = document.createElement("a");
+
+link.href = img;
+
+var name = document.getElementById("cardName").innerText;
+link.download = name + "_photocard.png";
+
+link.click();
+
+}
+
+</script>
+
+<p class="copyright">
+© 2026 WaveHand Entertainment. All Rights Reserved.
+</p>
+
+</body>
+</html>
